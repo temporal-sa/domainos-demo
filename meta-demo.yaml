@@ -1,0 +1,25 @@
+# Lists this repo on the SA Dashboard (temporal-sa/sa-dashboard).
+# Only title and authors are required; delete a line to drop that feature.
+# Every field: https://github.com/temporal-sa/sa-dashboard/blob/main/templates/meta-demo.yaml
+
+title: Domainos (Cloud Account Requests)
+authors: [chainlynx]
+summary: >-
+  A cloud account request tracker: someone asks for a new AWS account in plain English,
+  Claude turns it into a spec, and Temporal runs every approval, provisioning step and
+  failure diagnosis after that.
+screenshot: docs/images/domainos-dashboard-view.png
+screenshots:
+  - docs/images/requester-view.png
+  - docs/images/platform-view.png
+  - docs/images/failure-diagnosis.png
+
+kind: demo
+sdks: [python]
+features: [updates, signals, child-workflows, human-in-the-loop]
+tags: [ai-agents, infrastructure, ui]
+deployment: [local, temporal-cloud]
+quickstart: |
+  pip install -r requirements.txt
+  temporal server start-dev
+  python -m demo.api.server
